@@ -49,6 +49,31 @@ def test_patch_null_title_is_rejected(client):
     assert response.status_code == 422
 
 
+
+def test_title_at_max_length_is_accepted(client):
+    response = client.post("/tasks", json={"title": "a" * 200})
+    assert response.status_code == 201
+
+
+def test_title_over_max_length_is_rejected(client):
+    response = client.post("/tasks", json={"title": "a" * 201})
+    assert response.status_code == 422
+
+
+def test_description_at_max_length_is_accepted(client):
+    response = client.post(
+        "/tasks", json={"title": "Write report", "description": "a" * 2000}
+    )
+    assert response.status_code == 201
+
+
+def test_description_over_max_length_is_rejected(client):
+    response = client.post(
+        "/tasks", json={"title": "Write report", "description": "a" * 2001}
+    )
+    assert response.status_code == 422
+
+
 def test_delete_then_get_returns_404(client):
     client.post("/tasks", json={"title": "Write report"})
     assert client.delete("/tasks/1").status_code == 204
