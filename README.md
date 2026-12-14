@@ -1,5 +1,7 @@
 # TaskBoard
 
+![CI](https://github.com/GaetanRW/taskboard/actions/workflows/ci.yml/badge.svg)
+
 Minimal task management REST API (FastAPI) used as the base project of the DevSecOps course at ESIEE Paris.
 
 ## Requirements
