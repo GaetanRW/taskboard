@@ -1,0 +1,18 @@
+# Gitleaks configuration for TaskBoard (session 4).
+# Keep every default rule, and add one rule for our own token format (tb_...),
+# which the generic rule does not catch (see docs/scan-triage.md, F8).
+[extend]
+useDefault = true
+
+[[rules]]
+id = "taskboard-token"
+description = "TaskBoard token (tb_ prefix)"
+regex = '''\btb_[A-Za-z0-9_]{20,}\b'''
+keywords = ["tb_"]
+
+# The local virtual environment is ignored by Git (.gitignore) and never pushed,
+# but `gitleaks dir` does not read .gitignore: skip it to avoid hundreds of
+# false positives in third-party packages (see docs/scan-triage.md, F9).
+[[allowlists]]
+description = "Local virtual environment, not part of the repository"
+paths = ['''(^|/)\.venv/''']
