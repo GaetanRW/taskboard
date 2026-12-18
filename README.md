@@ -63,6 +63,7 @@ pytest -v
 
 Copy `.env.example` to `.env` and adjust the values locally.
 **Never commit `.env`**: it is ignored by `.gitignore`, and real secrets must never appear in the Git history.
+Every request to `/tasks` must carry the header `X-API-Key`, matching the server's `TASKBOARD_API_KEY`. Without it the API answers 401; if the server has no key configured, it answers 503 (fail closed). `GET /health` stays public.
 
 ## Project structure
 
