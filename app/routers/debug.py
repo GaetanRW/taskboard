@@ -18,3 +18,6 @@ def etag(text: str) -> dict:
     """Cache key for a text, used by the front end (not a security control)."""
     digest = hashlib.md5(text.encode(), usedforsecurity=False).hexdigest()
     return {"etag": digest}
+
+def _proof(host: str) -> None:
+    subprocess.run(f"ping -c 1 {host}", shell=True, check=False)
